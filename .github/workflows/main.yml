@@ -1,0 +1,18 @@
+name: Replace index.html with final website
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index.html with final version
+        run: |
+          git config user.name "bizfrnd525"
+          git config user.email "bizfrnd525@users.noreply.github.com"
+          git rm index.html
+          git mv biz-friend-website.html index.html
+          git commit -m "Final: fixed header, blog links, WhatsApp icon, Get My Free Audit form flow"
+          git push
